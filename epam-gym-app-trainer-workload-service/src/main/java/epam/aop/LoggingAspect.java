@@ -15,10 +15,10 @@ public class LoggingAspect {
 
     private final Logging logger = new Logging(LoggingAspect.class);
 
-    @Before("execution(* epam.controller.*.*(..))")
+    @Before("execution(* epam.messaging.consumer.*.*(..))")
     public void logRequest(JoinPoint joinPoint) {
 
-        logger.info("Controller Method: {0}.{1}(), Args: {2}",
+        logger.info("Consumer Method: {0}.{1}(), Args: {2}",
                 joinPoint.getSignature().getDeclaringTypeName(),
                 joinPoint.getSignature().getName(),
                 joinPoint.getArgs());
@@ -44,9 +44,9 @@ public class LoggingAspect {
     }
 
 
-    @AfterReturning(value = "execution(* epam.controller.*.*(..))", returning = "result")
+    @AfterReturning(value = "execution(* epam.messaging.producer.*.*(..))", returning = "result")
     public void logAfterSuccess(JoinPoint joinPoint, Object result) {
-        logger.info("Executed REST: {0}.{1}(), Response: {2}, Status: 200",
+        logger.info("Executed on Queue: {0}.{1}(), Message: {2}, Status: 200",
                 joinPoint.getSignature().getDeclaringTypeName(),
                 joinPoint.getSignature().getName(),
                 result);
