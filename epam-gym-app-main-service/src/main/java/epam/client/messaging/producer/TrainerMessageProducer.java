@@ -1,8 +1,7 @@
 package epam.client.messaging.producer;
 
-import epam.client.dto.TrainerWorkloadRequestDTO;
-import org.springframework.jms.core.MessagePostProcessor;
+import epam.dto.request_dto.TrainerWorkloadRequestDTO;
 
 public interface TrainerMessageProducer {
-    void produceOnAction(MessagePostProcessor url, TrainerWorkloadRequestDTO dto);
+    void produceOnAction(TrainerWorkloadRequestDTO dto);
 }

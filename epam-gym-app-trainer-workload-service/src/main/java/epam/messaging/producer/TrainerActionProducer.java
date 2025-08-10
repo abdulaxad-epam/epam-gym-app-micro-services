@@ -1,8 +1,7 @@
 package epam.messaging.producer;
 
-import epam.dto.TrainerWorkloadSummaryResponseDTO;
-import org.springframework.jms.core.MessagePostProcessor;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 
 public interface TrainerActionProducer {
-    void produceOnAction(MessagePostProcessor messagePostProcessor, TrainerWorkloadSummaryResponseDTO trainerWorkloadRequestDTO);
+    void produceOnAction(int year, int month,TrainerWorkloadSummaryResponseDTO trainerWorkloadRequestDTO);
 }

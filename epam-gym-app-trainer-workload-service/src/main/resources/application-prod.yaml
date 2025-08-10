@@ -1,0 +1,26 @@
+application:
+  security:
+    internal-token:
+      issuer: main-service
+      audience-id: trainer-workload-service
+      keys:
+        secret-key: ${JWT_SECRET_KEY}
+
+spring:
+  cloud:
+    aws:
+      credentials:
+        access-key: ${AWS_ACCESS_KEY}
+        secret-key: ${AWS_SECRET_KEY}
+      region:
+        static: ${AWS_REGION}
+      sqs:
+        # Add SQS-specific configuration
+        listener:
+          auto-startup: true
+          max-concurrent-messages: 10
+          poll-timeout: 20s
+
+sqs:
+  trainer-workload-summary-queue: ${TRAINER_WORKLOAD_SUMMARY_QUEUE}
+  trainer-workload-queue: ${TRAINER_WORKLOAD_QUEUE}

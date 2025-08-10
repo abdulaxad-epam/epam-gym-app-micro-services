@@ -1,3 +1,15 @@
+spring:
+  activemq:
+    user: admin
+    password: admin
+    packages:
+      trusted:
+        - java.lang
+        - org.springframework.remoting.support
+        - epam/client/dto/*
+        - epam/dto/*
+    broker-url: tcp://localhost:61616
+    trainer-workload-summary-queue: trainer_workload_daily_summary_queue
 
 application:
   security:

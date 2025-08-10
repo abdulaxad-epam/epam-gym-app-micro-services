@@ -9,6 +9,17 @@ spring:
     driver-class-name: org.h2.Driver
     username: abdulaxad
     password: root
+  activemq:
+    user: admin
+    password: admin
+    packages:
+      trusted:
+        - java.lang
+        - org.springframework.remoting.support
+        - epam/client/dto/*
+        - epam/dto/*
+    broker-url: tcp://localhost:61616
+    trainer-workload-queue: trainer.workload.queue
 
   jpa:
     hibernate:
@@ -30,6 +41,14 @@ server:
 application:
   security:
     jwt-token:
-      expiration: 7200
+      access-expiration: 3600000
+      refresh-expiration: 15778800000  #  6 months
       keys:
-        secret-key: "o9H1ScmmVwBcQP6XETqYd0aSHp1gOa9RdUPDvoXQ5oqygTqVtxaDr6wUFKrKItgBMzWId"
+        secret-key: "mFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0"
+    internal-token:
+      token-expiration: 1500
+      keys:
+        secret-key: "C4y0ADrUBfGAxhvGdRdULZivfvzuVtv6AzW6NRuEE6DM9xpoWX4hereyvLS2YPiBTZ8xbB3axdM99LhESY3UJgeJVhg5NaWXypLkC4y0ADrUBfGAxhvGdRdULZivfvzuVtv6AzW6NRuEE6DM9xpoWX4hereyvLS2YPiBTZ8xbB3axdM99LhES"
+      subject-id: main-service
+      audience-id: trainer-workload-service
+      issuer-id: main-service

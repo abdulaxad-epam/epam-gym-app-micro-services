@@ -1,43 +1,29 @@
 spring:
-
   profiles:
-    active: dev
+    active: ${ACTIVE_PROFILE}
   application:
     name: epam-gym-app-trainer-workload-service
 
   data:
     mongodb:
-      uri: mongodb://admin:admin@localhost:27017/?authSource=admin
+      uri: mongodb+srv://test:test@cloudcomputing.boxjr.mongodb.net/?retryWrites=true&w=majority&appName=CloudComputing
       database: mongo-database
       max-daily-working-hour: 480
       auto-index-creation: true
 
-  activemq:
-    user: admin
-    password: admin
-    packages:
-      trusted:
-        - java.lang
-        - org.springframework.remoting.support
-        - epam/client/dto/*
-        - epam/dto/*
-    broker-url: tcp://localhost:61616
-    trainer-workload-summary-queue: trainer.workload.summary.queue
-    trainer-workload-daily-summary-queue: trainer.workload.daily.summary.queue
-
-eureka:
-  instance:
-    hostname: localhost
-    prefer-ip-address: true
-    instance-id: ${spring.application.name}
-  client:
-    serviceUrl:
-      defaultZone: http://localhost:8761/eureka/
+#eureka:
+#  instance:
+#    hostname: localhost
+#    prefer-ip-address: true
+#    instance-id: ${spring.application.name}
+#  client:
+#    serviceUrl:
+#      defaultZone: http://localhost:8761/eureka/
 server:
-  port: 8081
+  port: 8080
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: [ "prometheus" ]
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: [ "prometheus" ]

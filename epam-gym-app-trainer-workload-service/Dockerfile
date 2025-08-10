@@ -25,6 +25,6 @@ COPY --from=build /app/build/libs/epam-gym-app-trainer-workload-service-0.0.1.ja
 
 COPY src/main/resources/database_initializer/data.sql data.sql
 
-EXPOSE 8081
+EXPOSE 8080
 
 CMD ["java", "-jar", "epam-gym-app-trainer-workload-service-0.0.1.jar"]

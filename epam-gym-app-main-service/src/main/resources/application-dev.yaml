@@ -1,12 +1,12 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5434/epam_gym_app_main_service
+    url: jdbc:postgresql://localhost:5432/main-service
     driver-class-name: org.postgresql.Driver
-    username: epam
+    username: abdulaxad
     password: root
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
     properties:
       hibernate:
         format_sql: true
@@ -17,7 +17,7 @@ spring:
       repositories:
         enabled: true
 server:
-  port: 8080
+  port: 9090
 
 application:
   security:
@@ -52,3 +52,14 @@ resilience4j.circuitbreaker:
         - java.lang.RuntimeException
       ignoreExceptions:
         - org.springframework.web.client.HttpClientErrorException #ignore 4XX exceptions
+
+cloud:
+  aws:
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    region:
+      static: ${AWS_REGION}
+sqs:
+  queueName: ${SQS_QUEUE_NAME}
+

@@ -1,7 +1,7 @@
 package epam.client.service;
 
-import epam.client.dto.TrainerWorkloadResponseDTO;
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.entity.Training;
 import org.springframework.security.core.Authentication;
 

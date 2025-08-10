@@ -1,6 +1,6 @@
 package epam.service;
 
-import epam.client.dto.TrainerWorkloadResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadResponseDTO;
 import epam.client.service.TrainerWorkloadService;
 import epam.dto.request_dto.TrainingRequestDTO;
 import epam.dto.response_dto.TrainingResponseDTO;

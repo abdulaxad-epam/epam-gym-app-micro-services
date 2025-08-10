@@ -1,6 +1,6 @@
 package epam.controller;
 
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.client.service.TrainerWorkloadService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

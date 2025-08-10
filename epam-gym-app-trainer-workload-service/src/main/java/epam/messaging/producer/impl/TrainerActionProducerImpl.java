@@ -1,26 +1,44 @@
 package epam.messaging.producer.impl;
 
-import epam.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.aop.Logging;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.messaging.producer.TrainerActionProducer;
+import io.awspring.cloud.sqs.operations.SqsTemplate;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jms.core.JmsTemplate;
-import org.springframework.jms.core.MessagePostProcessor;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Map;
+
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class TrainerActionProducerImpl implements TrainerActionProducer {
-    private final JmsTemplate jmsTemplate;
 
-    @Value("${spring.activemq.trainer-workload-summary-queue}")
+    private final SqsTemplate sqsTemplate;
+
+    @Value("${sqs.trainer-workload-summary-queue}")
     private String trainerWorkloadSummaryQueue;
 
-    @Transactional(value = "jmsTransactionManager")
     @Override
-    public void produceOnAction(MessagePostProcessor messagePostProcessor, TrainerWorkloadSummaryResponseDTO summaryResponseDTO) {
-        jmsTemplate.convertAndSend(trainerWorkloadSummaryQueue, summaryResponseDTO, messagePostProcessor);
+    public void produceOnAction(int year, int month, TrainerWorkloadSummaryResponseDTO summaryResponseDTO) {
+
+        Map<String, Object> header = getHeaders(year, month);
+
+        sqsTemplate.send(sqsSendOptions -> sqsSendOptions
+                .queue(trainerWorkloadSummaryQueue)
+
+                .payload(summaryResponseDTO)
+                .headers(header)
+        );
     }
 
+    private Map<String, Object> getHeaders(int year, int month) {
+        return Map.of(
+                "X-Transaction-ID", Logging.getTransactionId(),
+                "year", String.valueOf(year),
+                "month", String.valueOf(month)
+        );
+    }
 }

@@ -2,10 +2,8 @@ package epam.client.messaging;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import epam.client.dto.TrainerWorkloadRequestDTO;
-import epam.client.messaging.consumer.impl.DeadLetterQueueConsumerImpl;
+import epam.dto.request_dto.TrainerWorkloadRequestDTO;
 import epam.client.messaging.producer.TrainerMessageProducer;
-import epam.client.service.impl.TrainerWorkloadMessagePropertiesBuilder;
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
 import jakarta.jms.TextMessage;

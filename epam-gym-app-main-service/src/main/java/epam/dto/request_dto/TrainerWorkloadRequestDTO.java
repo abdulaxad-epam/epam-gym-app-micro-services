@@ -1,6 +1,6 @@
-package epam.dto;
+package epam.dto.request_dto;
 
-
+import epam.util.Future;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -16,7 +16,6 @@ import lombok.ToString;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-
 @Builder
 @Setter
 @Getter
@@ -24,12 +23,12 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TrainerWorkloadRequestDTO implements Serializable {
-
     @NotBlank(message = "Trainer username is required")
     private String trainerUsername;
 
     @NotBlank(message = "Trainer firstname is required")
     private String trainerFirstName;
+
 
     @NotBlank(message = "Trainer lastname is required")
     private String trainerLastName;
@@ -37,6 +36,7 @@ public class TrainerWorkloadRequestDTO implements Serializable {
     @NotNull(message = "IsActive field is required")
     private Boolean isActive;
 
+    @Future(message = "The training start date must be in the future and before '2030'", toYear = 2030)
     @NotNull(message = "Training date must be specified")
     private LocalDate trainingDate;
 

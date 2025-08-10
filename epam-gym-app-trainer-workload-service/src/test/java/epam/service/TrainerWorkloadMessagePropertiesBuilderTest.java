@@ -1,7 +1,6 @@
 package epam.service;
 
 
-import epam.service.impl.TrainerWorkloadMessagePropertiesBuilder;
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
 import org.junit.jupiter.api.Test;

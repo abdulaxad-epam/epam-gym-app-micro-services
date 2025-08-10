@@ -9,3 +9,6 @@ epam-gym-app-main-service/.gradle/
 epam-gym-app-trainer-workload-service/build/
 epam-gym-app-trainer-workload-service/.gradle/
 epam-gym-app-trainer-workload-service/gradle.properties
+
+epam-gym-app-main-service/src/main/resources/.env
+epam-gym-app-trainer-workload-service/src/main/resources/.env

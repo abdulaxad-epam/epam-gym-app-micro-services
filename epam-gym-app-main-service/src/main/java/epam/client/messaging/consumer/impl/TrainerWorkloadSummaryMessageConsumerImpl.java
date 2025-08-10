@@ -1,11 +1,10 @@
 package epam.client.messaging.consumer.impl;
 
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
 import epam.client.messaging.consumer.TrainerWorkloadSummaryMessageConsumer;
-import jakarta.jms.JMSException;
-import jakarta.jms.Message;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
+import io.awspring.cloud.sqs.annotation.SqsListener;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jms.annotation.JmsListener;
+import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -16,7 +15,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public class TrainerWorkloadSummaryMessageConsumerImpl implements TrainerWorkloadSummaryMessageConsumer {
 
     private final Map<String, Map<Integer, Map<Integer, TrainerWorkloadSummaryResponseDTO>>> trainerWorkloadSummaryPool = new ConcurrentHashMap<>();
-
 
     @Override
     public TrainerWorkloadSummaryResponseDTO getTrainerWorkloadSummary(String trainerUsername, Integer year, Integer month) {
@@ -31,14 +29,13 @@ public class TrainerWorkloadSummaryMessageConsumerImpl implements TrainerWorkloa
         return monthsMap.get(month);
     }
 
-    @JmsListener(destination = "trainer.workload.summary.queue")
-    @Override
-    public void consumeOnAction(TrainerWorkloadSummaryResponseDTO incomingDtoFromMessage, Message message)
-            throws JMSException {
+    @SqsListener(value = "trainer_workload_daily_summary_queue")
+    public void consumeOnAction(TrainerWorkloadSummaryResponseDTO incomingDtoFromMessage,
+                                @Header("year") int year,
+                                @Header("month") int month) {
+
         log.info("Consuming trainer workload summary: {}", incomingDtoFromMessage);
 
-        int year = message.getIntProperty("year");
-        int month = message.getIntProperty("month");
         String trainerUsername = incomingDtoFromMessage.getUsername();
 
         Map<Integer, Map<Integer, TrainerWorkloadSummaryResponseDTO>> trainerYearsMap =
@@ -51,8 +48,4 @@ public class TrainerWorkloadSummaryMessageConsumerImpl implements TrainerWorkloa
 
     }
 
-    public void clearWorkloadSummaryPool() {
-        this.trainerWorkloadSummaryPool.clear();
-        log.info("TrainerWorkloadSummaryMessageConsumerImpl pool cleared for test.");
-    }
 }

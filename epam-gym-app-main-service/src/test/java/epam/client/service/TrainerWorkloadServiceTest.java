@@ -1,9 +1,8 @@
 package epam.client.service;
 
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.client.messaging.consumer.TrainerWorkloadSummaryMessageConsumer;
 import epam.client.messaging.producer.TrainerMessageProducer;
-import epam.client.service.impl.TrainerWorkloadMessagePropertiesBuilder;
 import epam.client.service.impl.TrainerWorkloadServiceImpl;
 import epam.entity.Trainer;
 import epam.entity.Training;

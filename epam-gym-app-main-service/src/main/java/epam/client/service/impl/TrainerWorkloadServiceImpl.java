@@ -1,18 +1,16 @@
 package epam.client.service.impl;
 
-import epam.client.dto.TrainerWorkloadRequestDTO;
-import epam.client.dto.TrainerWorkloadResponseDTO;
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.dto.request_dto.TrainerWorkloadRequestDTO;
+import epam.dto.response_dto.TrainerWorkloadResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.client.messaging.consumer.TrainerWorkloadSummaryMessageConsumer;
 import epam.client.messaging.producer.TrainerMessageProducer;
 import epam.client.service.TrainerWorkloadService;
 import epam.entity.Training;
 import epam.enums.ActionType;
 import epam.exception.exception.TrainerWorkloadIsUnavailableException;
-import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jms.core.MessagePostProcessor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -25,35 +23,32 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
 
     private final TrainerMessageProducer trainerMessageProducer;
     private final TrainerWorkloadSummaryMessageConsumer trainerWorkloadSummaryMessageConsumer;
-    private final TrainerWorkloadMessagePropertiesBuilder trainerWorkloadUrlBuilder;
 
     private static final String TRAINER_WORKLOAD_SERVICE = "trainerWorkloadService";
 
     @Override
-    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "actionOnFallback")
+//    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "actionOnFallback")
     public TrainerWorkloadResponseDTO actionOnADD(Training training) {
         TrainerWorkloadRequestDTO build = getTrainerWorkloadRequestDTO(training, ActionType.ADD);
 
-        MessagePostProcessor url = trainerWorkloadUrlBuilder.buildMessagePropertyOnProduce();
-        trainerMessageProducer.produceOnAction(url, build);
+        trainerMessageProducer.produceOnAction( build);
 
         return getTrainerWorkloadResponseDTO(build);
     }
 
     @Override
-    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "actionOnFallback")
+//    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "actionOnFallback")
     public TrainerWorkloadResponseDTO actionOnDELETE(Training training) {
         TrainerWorkloadRequestDTO build = getTrainerWorkloadRequestDTO(training, ActionType.DELETE);
 
-        MessagePostProcessor url = trainerWorkloadUrlBuilder.buildMessagePropertyOnProduce();
-        trainerMessageProducer.produceOnAction(url, build);
+        trainerMessageProducer.produceOnAction(build);
 
         return getTrainerWorkloadResponseDTO(build);
     }
 
     @Override
     @PreAuthorize("hasRole('TRAINER')")
-    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "getTrainerWorkloadSummaryFallback")
+//    @CircuitBreaker(name = TRAINER_WORKLOAD_SERVICE, fallbackMethod = "getTrainerWorkloadSummaryFallback")
     public TrainerWorkloadSummaryResponseDTO getTrainerWorkloadSummary(Integer year, Integer month, Authentication connectedUser) {
         UserDetails user = (UserDetails) connectedUser.getPrincipal();
 

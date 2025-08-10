@@ -15,7 +15,8 @@ public class LoggingAspect {
 
     private final Logging logger = new Logging(LoggingAspect.class);
 
-    @Before("execution(* epam.messaging.consumer.*.*(..))")
+    @Before("execution(* epam.messaging.consumer.*.*(..)) " +
+            "&& !execution(* epam.messaging.consumer.*.receiveActionMessage(..)) ")
     public void logRequest(JoinPoint joinPoint) {
 
         logger.info("Consumer Method: {0}.{1}(), Args: {2}",

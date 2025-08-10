@@ -1,35 +1,66 @@
 spring:
   datasource:
-    url: jdbc:postgresql://postgres:5432/gym
-    driver-class-name: org.postgresql.Driver
-    username: abdulaxad
-    password: root
+    url: ${DATABASE_URL}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
 
   jpa:
     hibernate:
       ddl-auto: update
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
     properties:
       hibernate:
         format_sql: true
       jakarta.persistence.sql-load-script-source: classpath:database_initializer/data.sql
     open-in-view: true
-
   data:
-
     jpa:
       repositories:
         enabled: true
-
 server:
-  compression:
-    enabled: true
-  port: 80
+  port: ${SERVER_PORT}
 
 application:
   security:
     jwt-token:
-      access-expiration: 3600000 # 1 hr
-      refresh-expiration: 15778800000
+      access-expiration: ${JWT_ACCESS_EXPIRATION}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION}
       keys:
-        secret-key: "NZ6y7O9E0DhEPTbE9rfBo6KTFsHAZnMg4k68CDp2woYIaXbmYTWcvbzIuHO7_37GT79Xd"
+        secret-key: "${JWT_SECRET_KEY}"
+    internal-token:
+      token-expiration: ${INTERNAL_TOKEN_EXPIRATION}
+      keys:
+        secret-key: "${INTERNAL_TOKEN_SECRET_KEY}"
+      subject-id: main-service
+      audience-id: trainer-workload-service
+      issuer-id: main-service
+
+resilience4j.circuitbreaker:
+  instances:
+    trainerWorkloadService:
+      failureRateThreshold: 50
+      slidingWindowType: COUNT_BASED
+      slidingWindowSize: 10
+      minimumNumberOfCalls: 5
+      permittedNumberOfCallsInHalfOpenState: 3
+      waitDurationInOpenState: 5s
+      slowCallDurationThreshold: 2s
+      slowCallRateThreshold: 50
+      recordExceptions:
+        - org.springframework.web.client.HttpServerErrorException
+        - java.io.IOException
+        - java.util.concurrent.TimeoutException
+        - java.lang.RuntimeException
+      ignoreExceptions:
+        - org.springframework.web.client.HttpClientErrorException
+
+
+cloud:
+  aws:
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    region:
+      static: ${AWS_REGION}
+sqs:
+  queueName: ${SQS_QUEUE_NAME}

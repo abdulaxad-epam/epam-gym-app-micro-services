@@ -1,7 +1,6 @@
 package epam.service;
 
-import epam.dto.TrainerWorkloadResponseDTO;
-import epam.entity.TrainerWorkload;
+import epam.dto.response_dto.TrainerWorkloadResponseDTO;
 
 public interface TrainerWorkloadSummaryService {
 

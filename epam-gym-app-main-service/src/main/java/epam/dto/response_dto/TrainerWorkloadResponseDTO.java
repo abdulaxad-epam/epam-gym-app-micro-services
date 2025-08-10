@@ -1,4 +1,5 @@
-package epam.dto;
+package epam.dto.response_dto;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

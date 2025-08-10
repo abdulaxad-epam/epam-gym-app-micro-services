@@ -1,14 +1,13 @@
 package epam.service.impl;
 
-import epam.dto.TrainerWorkloadResponseDTO;
-import epam.dto.TrainerWorkloadSummaryInMonthsResponseDTO;
-import epam.dto.TrainerWorkloadSummaryInYearsResponseDTO;
-import epam.dto.TrainerWorkloadSummaryResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryInMonthsResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryInYearsResponseDTO;
+import epam.dto.response_dto.TrainerWorkloadSummaryResponseDTO;
 import epam.messaging.producer.TrainerActionProducer;
 import epam.service.TrainerWorkloadSummaryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jms.core.MessagePostProcessor;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -19,7 +18,6 @@ import java.util.Collections;
 public class TrainerWorkloadSummaryServiceImpl implements TrainerWorkloadSummaryService {
 
     private final TrainerActionProducer trainerActionProducer;
-    private final TrainerWorkloadMessagePropertiesBuilder propertiesBuilder;
 
     @Override
     public void produce(TrainerWorkloadResponseDTO trainerWorkloadResponseDTO, boolean status) {
@@ -27,11 +25,10 @@ public class TrainerWorkloadSummaryServiceImpl implements TrainerWorkloadSummary
         int year = trainerWorkloadResponseDTO.getTrainingDate().getYear();
         int month = trainerWorkloadResponseDTO.getTrainingDate().getMonth().getValue();
 
-        MessagePostProcessor messagePostProcessor = propertiesBuilder.buildMessagePropertyOnProduce(year, month);
 
         TrainerWorkloadSummaryResponseDTO workloadSummaryResponseDTO = getTrainerWorkloadSummary(trainerWorkloadResponseDTO, status);
 
-        trainerActionProducer.produceOnAction(messagePostProcessor, workloadSummaryResponseDTO);
+        trainerActionProducer.produceOnAction(year, month, workloadSummaryResponseDTO);
 
     }
 

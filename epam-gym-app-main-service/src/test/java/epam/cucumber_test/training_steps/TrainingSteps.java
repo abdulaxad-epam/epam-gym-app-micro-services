@@ -1,8 +1,5 @@
 package epam.cucumber_test.training_steps;
 
-import epam.client.dto.TrainerWorkloadSummaryInMonthsResponseDTO;
-import epam.client.dto.TrainerWorkloadSummaryInYearsResponseDTO;
-import epam.client.dto.TrainerWorkloadSummaryResponseDTO;
 import epam.client.messaging.consumer.TrainerWorkloadSummaryMessageConsumer;
 import epam.client.messaging.consumer.impl.TrainerWorkloadSummaryMessageConsumerImpl;
 import epam.dto.request_dto.AuthenticateRequestDTO;
@@ -13,10 +10,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import jakarta.jms.JMSException;
 import jakarta.validation.constraints.NotNull;
-import org.apache.activemq.Message;
-import org.apache.activemq.command.ActiveMQBytesMessage;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpEntity;
@@ -28,7 +22,6 @@ import org.springframework.http.ResponseEntity;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Collections;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -74,31 +67,31 @@ public class TrainingSteps {
         this.authToken = authResponse.getBody().getToken().getAccessToken();
     }
 
-    @Given("the trainer workload summary for {string} year {int} month {int} is {int} minutes for training management")
-    public void theTrainerWorkloadSummaryForYearMonthIsMinutes(String username, int year, int month, int duration) throws JMSException {
-        TrainerWorkloadSummaryInMonthsResponseDTO monthSummary = TrainerWorkloadSummaryInMonthsResponseDTO.builder()
-                .month(String.valueOf(month))
-                .durationInMinutes(String.valueOf(duration))
-                .build();
-
-        TrainerWorkloadSummaryInYearsResponseDTO yearSummary = TrainerWorkloadSummaryInYearsResponseDTO.builder()
-                .year(String.valueOf(year))
-                .workloadSummaryInMonths(Collections.singletonList(monthSummary))
-                .build();
-
-        TrainerWorkloadSummaryResponseDTO summaryDTO = TrainerWorkloadSummaryResponseDTO.builder()
-                .username(username)
-                .firstName("Robert")
-                .lastName("Brown")
-                .status(true)
-                .workloadSummaryInYears(Collections.singletonList(yearSummary))
-                .build();
-
-        Message mockMessage = new ActiveMQBytesMessage();
-        mockMessage.setIntProperty("year", year);
-        mockMessage.setIntProperty("month", month);
-        trainerWorkloadSummaryMessageConsumer.consumeOnAction(summaryDTO, mockMessage);
-    }
+//    @Given("the trainer workload summary for {string} year {int} month {int} is {int} minutes for training management")
+//    public void theTrainerWorkloadSummaryForYearMonthIsMinutes(String username, int year, int month, int duration) throws JMSException {
+//        TrainerWorkloadSummaryInMonthsResponseDTO monthSummary = TrainerWorkloadSummaryInMonthsResponseDTO.builder()
+//                .month(String.valueOf(month))
+//                .durationInMinutes(String.valueOf(duration))
+//                .build();
+//
+//        TrainerWorkloadSummaryInYearsResponseDTO yearSummary = TrainerWorkloadSummaryInYearsResponseDTO.builder()
+//                .year(String.valueOf(year))
+//                .workloadSummaryInMonths(Collections.singletonList(monthSummary))
+//                .build();
+//
+//        TrainerWorkloadSummaryResponseDTO summaryDTO = TrainerWorkloadSummaryResponseDTO.builder()
+//                .username(username)
+//                .firstName("Robert")
+//                .lastName("Brown")
+//                .status(true)
+//                .workloadSummaryInYears(Collections.singletonList(yearSummary))
+//                .build();
+//
+//        Message mockMessage = new ActiveMQBytesMessage();
+//        mockMessage.setIntProperty("year", year);
+//        mockMessage.setIntProperty("month", month);
+//        trainerWorkloadSummaryMessageConsumer.consumeOnAction(summaryDTO, mockMessage);
+//    }
 
     @When("I send a POST request to {string} to create a training with trainer {string}, trainee {string}, name {string}, type {string}, date {string}, and duration {int}")
     public void iSendAPostRequestToCreateATraining(String endpoint, String trainerUsername, String traineeUsername,

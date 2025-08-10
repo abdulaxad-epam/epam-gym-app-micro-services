@@ -4,6 +4,9 @@ LABEL authors="abdulaxad"
 
 WORKDIR /app
 
+USER root
+RUN apt-get update && apt-get install -y ca-certificates && update-ca-certificates
+
 COPY gradlew .
 COPY gradle/wrapper/gradle-wrapper.jar gradle/wrapper/
 
@@ -21,10 +24,10 @@ LABEL authors="abdulaxad"
 
 WORKDIR /app
 
-COPY --from=build /app/build/libs/epam-gym-application-boot-1.0-0.jar epam-gym-application-boot-1.0-0.jar
+COPY --from=build /app/build/libs/epam-gym-app-main-service-1.0-0.jar epam-gym-app-main-service-1.0-0.jar
 
 COPY src/main/resources/database_initializer/data.sql data.sql
 
-EXPOSE 8080
+EXPOSE 9090
 
-CMD ["java", "-jar", "epam-gym-application-boot-1.0-0.jar"]
+CMD ["java", "-jar", "epam-gym-app-main-service-1.0-0.jar"]
