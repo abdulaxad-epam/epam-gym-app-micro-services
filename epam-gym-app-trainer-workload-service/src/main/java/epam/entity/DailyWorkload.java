@@ -7,20 +7,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import org.springframework.data.mongodb.core.mapping.Field;
-import org.springframework.data.mongodb.core.mapping.FieldType;
+import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 
 @Setter
 @Getter
 @Builder
 @ToString
+@DynamoDbBean
 @AllArgsConstructor
 @NoArgsConstructor
 public class DailyWorkload {
 
-    @Field(targetType = FieldType.INT32)
     private Integer day;
 
-    @Field(targetType = FieldType.INT32)
     private Integer dailyTrainingDuration;
 }

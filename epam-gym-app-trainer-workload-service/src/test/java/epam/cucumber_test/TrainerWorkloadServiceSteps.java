@@ -90,14 +90,14 @@ public class TrainerWorkloadServiceSteps {
                 .build();
 
 
-        when(trainerWorkloadRepository.save(any(TrainerWorkload.class)))
-                .thenAnswer(invocation -> {
-                    TrainerWorkload savedWorkload = invocation.getArgument(0);
-                    if (savedWorkload.getId() == null) {
-                        savedWorkload.setId(String.valueOf(predefinedId));
-                    }
-                    return savedWorkload;
-                });
+//        when(trainerWorkloadRepository.save(any(TrainerWorkload.class)))
+//                .thenAnswer(invocation -> {
+//                    TrainerWorkload savedWorkload = invocation.getArgument(0);
+//                    if (savedWorkload.getId() == null) {
+//                        savedWorkload.setId(String.valueOf(predefinedId));
+//                    }
+//                    return savedWorkload;
+//                });
 
     }
 
@@ -123,7 +123,7 @@ public class TrainerWorkloadServiceSteps {
                 .build();
 
         TrainerWorkload existingWorkload = TrainerWorkload.builder()
-                .id(String.valueOf(predefinedId))
+//                .id(String.valueOf(predefinedId))
                 .trainerUsername(username)
                 .trainerFirstName("Robert")
                 .trainerLastName("Brown")
@@ -191,7 +191,7 @@ public class TrainerWorkloadServiceSteps {
         verify(trainerWorkloadRepository).save(captor.capture());
         TrainerWorkload savedWorkload = captor.getValue();
 
-        assertNotNull(savedWorkload.getId(), "Saved workload should have an ID");
+//        assertNotNull(savedWorkload.getId(), "Saved workload should have an ID");
         assertEquals(username, savedWorkload.getTrainerUsername());
         assertEquals(savedWorkload.getIsActive(), currentRequestDTO.getIsActive(), "isActive status mismatch");
 

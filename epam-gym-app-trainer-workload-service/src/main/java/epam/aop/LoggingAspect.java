@@ -26,8 +26,7 @@ public class LoggingAspect {
     }
 
 
-    @Before("execution(* epam.service.impl.*.*(..))&& " +
-            "!within(epam.service.impl.TrainerWorkloadCleaner)")
+    @Before("execution(* epam.service.impl.*.*(..))")
     public void logServiceMethod(JoinPoint joinPoint) {
         logger.info("Service Method: {0}.{1}(), Args: {2}",
                 joinPoint.getSignature().getDeclaringTypeName(),

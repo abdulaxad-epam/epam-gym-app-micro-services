@@ -15,7 +15,6 @@ spring:
       region:
         static: ${AWS_REGION}
       sqs:
-        # Add SQS-specific configuration
         listener:
           auto-startup: true
           max-concurrent-messages: 10

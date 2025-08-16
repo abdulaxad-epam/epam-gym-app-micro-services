@@ -14,21 +14,19 @@ import epam.service.TrainerWorkloadService;
 import epam.service.TrainerWorkloadSummaryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.UUID;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
 
-    @Value("${spring.data.mongodb.max-daily-working-hour}")
-    private Integer maxDailyWorkingHours;
+//    @Value("${spring.data.mongodb.max-daily-working-hour}")
+    private static final Integer MAX_DAILY_WORKING_HOURS = 480;
 
     private final TrainerWorkloadRepository trainerWorkloadRepository;
     private final TrainerWorkloadSummaryService trainerWorkloadSummaryService;
@@ -42,7 +40,7 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
 
     @Override
     public TrainerWorkloadResponseDTO actionOnADD(TrainerWorkloadRequestDTO trainerWorkloadRequestDTO) {
-        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(trainerWorkloadRequestDTO.getTrainerUsername());
+        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(trainerWorkloadRequestDTO.getTrainerUsername(), trainerWorkloadRequestDTO.getIsActive().toString());
 
         TrainerWorkloadResponseDTO trainerWorkloadResponseDTO = trainerWorkload == null
                 ? createNewTrainerWorkload(trainerWorkloadRequestDTO)
@@ -57,7 +55,7 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
 
     @Override
     public TrainerWorkloadResponseDTO actionOnDELETE(TrainerWorkloadRequestDTO requestDTO) {
-        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(requestDTO.getTrainerUsername());
+        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(requestDTO.getTrainerUsername(), requestDTO.getIsActive().toString());
         if (trainerWorkload == null) {
             log.error("Trainer workload associated to username {} does not exist.", requestDTO.getTrainerUsername());
             throw new TrainerWorkloadNotFoundException(String.format("Trainer workload associated to username %s does not exist.", requestDTO.getTrainerUsername()));
@@ -70,7 +68,7 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
     @Override
     public TrainerWorkloadResponseDTO updateExistingTrainerWorkload(TrainerWorkloadRequestDTO trainerWorkloadRequestDTO, ActionType actionType) {
 
-        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(trainerWorkloadRequestDTO.getTrainerUsername());
+        TrainerWorkload trainerWorkload = trainerWorkloadRepository.findTrainerWorkloadByTrainerUsername(trainerWorkloadRequestDTO.getTrainerUsername(), trainerWorkloadRequestDTO.getIsActive().toString());
 
         Integer year = trainerWorkloadRequestDTO.getTrainingDate().getYear();
         Integer month = trainerWorkloadRequestDTO.getTrainingDate().getMonth().getValue();
@@ -132,7 +130,7 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
 
         log.info("Duration: {}", dailyWorkload.getDailyTrainingDuration() + trainingDurationInMinutes);
         synchronized (this) {
-            if (dailyWorkload.getDailyTrainingDuration() + trainingDurationInMinutes > maxDailyWorkingHours) {
+            if (dailyWorkload.getDailyTrainingDuration() + trainingDurationInMinutes > MAX_DAILY_WORKING_HOURS) {
                 throw new DailyTrainingDurationExceededException("Training duration cannot be more than 8 hours (480 minutes) for a day");
             }
 
@@ -167,11 +165,10 @@ public class TrainerWorkloadServiceImpl implements TrainerWorkloadService {
         Integer trainingDuration = trainerWorkloadRequestDTO.getTrainingDurationInMinutes();
 
         return TrainerWorkload.builder()
-                .id(UUID.randomUUID().toString())
                 .trainerFirstName(trainerWorkloadRequestDTO.getTrainerFirstName())
                 .trainerLastName(trainerWorkloadRequestDTO.getTrainerLastName())
                 .trainerUsername(trainerWorkloadRequestDTO.getTrainerUsername())
-                .isActive(trainerWorkloadRequestDTO.getIsActive())
+                .traineeStatus(trainerWorkloadRequestDTO.getIsActive().toString())
                 .years(Collections.singletonList(YearlyWorkload.builder()
                         .year(year)
                         .months(Collections.singletonList(MonthlyWorkload.builder()

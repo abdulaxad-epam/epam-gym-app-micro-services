@@ -4,12 +4,12 @@ spring:
   application:
     name: epam-gym-app-trainer-workload-service
 
-  data:
-    mongodb:
-      uri: mongodb+srv://test:test@cloudcomputing.boxjr.mongodb.net/?retryWrites=true&w=majority&appName=CloudComputing
-      database: mongo-database
-      max-daily-working-hour: 480
-      auto-index-creation: true
+#  data:
+#    mongodb:
+#      uri: mongodb+srv://test:test@cloudcomputing.boxjr.mongodb.net/?retryWrites=true&w=majority&appName=CloudComputing
+#      database: mongo-database
+#      max-daily-working-hour: 480
+#      auto-index-creation: true
 
 #eureka:
 #  instance:

@@ -7,8 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import org.springframework.data.mongodb.core.mapping.Field;
-import org.springframework.data.mongodb.core.mapping.FieldType;
+import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 
 import java.util.List;
 
@@ -16,16 +15,14 @@ import java.util.List;
 @Getter
 @Builder
 @ToString
+@DynamoDbBean
 @AllArgsConstructor
 @NoArgsConstructor
 public class MonthlyWorkload {
 
-    @Field(targetType = FieldType.INT32)
     private Integer month;
 
-    @Field(targetType = FieldType.INT32, name = "monthlyTrainingDuration")
     private Integer monthlyTrainingDuration;
 
-    @Field(targetType = FieldType.ARRAY)
     private List<DailyWorkload> days;
 }
